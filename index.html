@@ -2,705 +2,334 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Salute For Him · International Men's Day</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Dancing+Script:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A New Year Surprise · 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
-:root{
-  --paper:#fff2f5; --paper-2:#fffaf5; --ink:#3a0f1a; --ink-soft:#6b3648; --muted:#b8718a;
-  --blue:#b83b5e; --blue-soft:#fdeef0; --orange:#e28aa3; --yellow:#f3d98a; --yellow-soft:#fff2f5;
-  --teal:#93304c; --red:#e28aa3; --red-soft:#f3d3da; --maroon:#7d1730; --gold:#c9a227;
-}
+:root{--bg:#1a0a28;--card:#2a1442;--gold:#ffd37a;--pink:#e4488c;--text:#f3e9ff;--dim:#a892c4;--paper:#f7ece4}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;color:var(--ink);min-height:100vh;overflow-x:hidden;
-  background:radial-gradient(circle,rgba(58,15,26,.07) 1.5px,transparent 1.5px),linear-gradient(160deg,#fff2f5 0%,#f6c9d6 55%,#f3b4c8 100%);
-  background-size:22px 22px,100% 100%;background-attachment:fixed}
-.blob{position:fixed;border-radius:50%;border:3px solid var(--ink);pointer-events:none;z-index:0;animation:bob 6s ease-in-out infinite}
-.b1{width:64px;height:64px;background:var(--yellow);top:8%;right:8%}
-.b2{width:40px;height:40px;background:var(--orange);bottom:12%;left:6%;animation-delay:1s}
-.b3{width:50px;height:50px;background:var(--maroon);top:22%;left:5%;animation-delay:2s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.page{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:56px 18px 100px}
-.header{text-align:center;max-width:540px;margin-bottom:40px}
-.eyebrow{display:inline-block;font-size:.72rem;font-weight:700;background:var(--yellow);border:2.5px solid var(--ink);border-radius:999px;padding:6px 16px;margin-bottom:18px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-2deg)}
-.header h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,7vw,3.6rem);font-weight:800;line-height:1.1;margin-bottom:14px}
-.header h1 em{font-style:italic;color:var(--blue);text-decoration:underline wavy var(--gold) 3px;text-underline-offset:8px}
-.header p{font-size:.92rem;color:var(--ink-soft);line-height:1.65;font-weight:500;max-width:450px;margin:0 auto}
-.card{width:100%;max-width:540px;background:var(--paper-2);border:3px solid var(--ink);border-radius:22px;padding:42px 36px;box-shadow:8px 8px 0 var(--maroon);position:relative}
-.tape{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-3deg);width:130px;height:30px;border:2px solid var(--ink);background:repeating-linear-gradient(45deg,var(--blue),var(--blue) 8px,var(--yellow) 8px,var(--yellow) 16px)}
-.sticker{position:absolute;top:-22px;right:-16px;width:84px;height:84px;border-radius:50%;background:var(--blue);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Playfair Display',serif;font-weight:700;font-size:.7rem;color:#fff;line-height:1.15;transform:rotate(10deg);box-shadow:3px 3px 0 var(--ink)}
-.step{display:none;flex-direction:column}.step.active{display:flex;animation:fade .45s ease both}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.label{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.label::after{content:'';flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--ink),var(--ink) 4px,transparent 4px,transparent 8px);opacity:.35}
-.gap{margin-bottom:30px}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chip{font:600 .88rem 'Inter',sans-serif;padding:12px;border-radius:14px;border:2.5px solid var(--ink);background:var(--paper-2);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:.12s}
-.chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
-.chip.sel{background:var(--yellow);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px}
-.inp,textarea{width:100%;padding:12px 14px;border:2.5px solid var(--ink);border-radius:12px;background:#fffdfb;font:.92rem 'Inter',sans-serif;color:var(--ink);outline:none;transition:.15s}
-.inp:focus,textarea:focus{box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px);background:var(--yellow-soft)}
-textarea{resize:none;height:130px;font:600 1.2rem/1.5 'Dancing Script',cursive}
-.cc{text-align:right;font-size:.63rem;color:var(--muted);margin-top:4px}
-.ai{margin-top:10px;background:var(--blue-soft);border:2.5px solid var(--ink);border-radius:14px;padding:15px}
-.pill{display:inline-block;padding:3px 10px;background:var(--ink);color:#fff;border-radius:99px;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-right:8px}
-.hint{font-size:.77rem;color:var(--ink-soft);font-weight:500}
-.tones{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0}
-.tone{padding:7px 14px;border:2px solid var(--ink);border-radius:99px;background:var(--paper-2);color:var(--ink);font:600 .76rem 'Inter',sans-serif;cursor:pointer}
-.tone.active{background:var(--maroon);color:#fff;box-shadow:2px 2px 0 var(--ink)}
-.aibtn{width:100%;padding:11px;border:2.5px solid var(--ink);border-radius:10px;background:var(--blue);color:#fff;font:700 .88rem 'Playfair Display',serif;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-.aibtn:disabled{opacity:.55}
-.drop{position:relative;border:2.5px dashed var(--ink);border-radius:16px;padding:24px;text-align:center;background:#fffdfb;cursor:pointer;font-size:.83rem;color:var(--ink-soft);font-weight:500}
-.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.drop b{color:var(--ink)}
-.pv{display:none;width:100%;max-height:220px;object-fit:cover;border-radius:14px;border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
-.btn,.btn-go{padding:11px 26px;border-radius:24px;font:700 12px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border:2.5px solid var(--ink);background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--ink);transition:.15s}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.btn-go{width:100%;padding:17px;font-size:.95rem;letter-spacing:.5px;border-radius:14px;box-shadow:5px 5px 0 var(--ink);margin-top:10px}
-.ghost{padding:10px 22px;border-radius:24px;font:700 12px 'Inter',sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border:2.5px solid var(--ink);background:transparent;color:var(--ink)}
-.ghost:disabled{opacity:.45;cursor:not-allowed}
-.sm{padding:8px 16px;font-size:11px}
-.err{display:none;color:#c62828;font-size:12px;text-align:center;margin:6px 0}
-.note{text-align:center;font-size:.68rem;color:var(--muted);font-weight:600;margin-top:10px}
-.spinner{width:24px;height:24px;border-radius:50%;border:3px solid var(--red-soft);border-top-color:var(--maroon);animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-#mute{display:none;position:fixed;top:14px;right:14px;z-index:900;width:46px;height:46px;border-radius:50%;border:2.5px solid var(--ink);background:var(--yellow);box-shadow:3px 3px 0 var(--ink);font-size:20px;align-items:center;justify-content:center;cursor:pointer;transition:.12s}
-#mute:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-
-/* lock screen */
-.phone{border:2.5px solid var(--ink);border-radius:20px;padding:26px 16px 24px;background:linear-gradient(180deg,#3a0f1a,#7d1730 55%,#b83b5e);display:flex;flex-direction:column;align-items:center;box-shadow:5px 5px 0 var(--ink)}
-.clock{text-align:center;color:#fff;margin-bottom:20px}
-.clock .t{font:700 50px/1 'Playfair Display',serif}
-.clock .d{font-size:12px;letter-spacing:1px;opacity:.85;margin-top:5px;font-weight:600}
-.notif{width:100%;max-width:330px;background:rgba(255,250,245,.95);border:2px solid var(--ink);border-radius:16px;padding:11px 13px;display:flex;gap:10px;margin-bottom:10px;box-shadow:3px 3px 0 var(--ink);opacity:0;transform:translateY(-14px);animation:drop .5s ease forwards}
-.notif:nth-of-type(1){animation-delay:.2s}.notif:nth-of-type(2){animation-delay:.6s}.notif:nth-of-type(3){animation-delay:1s}.notif:nth-of-type(4){animation-delay:1.6s}
-@keyframes drop{to{opacity:1;transform:none}}
-.ni{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.nb{flex:1;min-width:0;text-align:left}
-.nt{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:2px}
-.ns{font-size:12.5px;font-weight:700}.nm{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.target{cursor:pointer;background:var(--yellow-soft);animation:drop .5s 1.6s ease forwards,pulse 1.5s 2.2s ease-in-out infinite}
-.target .ni{background:var(--blue)}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.tap{font:600 18px 'Dancing Script',cursive;color:#fff;margin-top:8px;opacity:.9}
-
-/* letter */
-.letter{display:flex;gap:14px;min-height:300px}
-.lph{width:36%;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;font-size:42px}
-.lph img{width:100%;height:100%;object-fit:cover}
-.lr{width:64%;display:flex;flex-direction:column}
-.lbody{font-size:13px;line-height:1.7;color:var(--ink-soft);flex:1;overflow-y:auto;white-space:pre-wrap;max-height:300px}
-.cur{display:inline-block;width:2px;height:1em;background:var(--ink);animation:blink .75s step-end infinite;vertical-align:text-bottom}
-@keyframes blink{50%{opacity:0}}
-
-/* balloons */
-.bt{font:700 1.5rem 'Playfair Display',serif;text-align:center}
-.bs{align-self:center;font-size:.8rem;color:var(--ink-soft);font-weight:600;margin:6px 0 18px;background:var(--paper-2);border:2px solid var(--ink);border-radius:99px;padding:4px 16px;box-shadow:2px 2px 0 var(--ink)}
-.bfield{position:relative;width:100%;max-width:420px;align-self:center}
-.bal{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none;transform-origin:bottom center;animation:sway ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-16px)}}
-.bal svg{width:76px;height:auto}
-.bstr{width:2px;height:46px;background:repeating-linear-gradient(to bottom,var(--ink),var(--ink) 4px,transparent 4px,transparent 8px);opacity:.4}
-.bal.popped{animation:popA .5s forwards;pointer-events:none}
-@keyframes popA{20%{transform:scale(1.5) rotate(10deg)}55%{opacity:.25;transform:scale(.12)}100%{opacity:0;transform:scale(0)}}
-.spk{position:fixed;pointer-events:none;z-index:800;border-radius:50%;animation:fly .7s ease-out forwards}
-@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
-#reveal{position:fixed;inset:0;z-index:700;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(58,15,26,.6);backdrop-filter:blur(6px)}
-#reveal.show{display:flex}
-.pw{display:flex;flex-direction:column;align-items:center;gap:18px}
-.pol{background:var(--paper-2);padding:12px;border:2.5px solid var(--ink);border-radius:6px;width:min(290px,82vw);box-shadow:5px 5px 0 var(--ink);transform:rotate(var(--tilt,0deg));animation:polIn .5s cubic-bezier(.34,1.4,.64,1)}
-@keyframes polIn{from{opacity:0;transform:rotate(var(--tilt)) scale(.4) translateY(40px)}}
-.pp{height:210px;border-radius:3px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:64px;border:2px solid var(--ink)}
-.pp img{width:100%;height:100%;object-fit:cover;display:block}
-.pm{font:600 1.3rem/1.25 'Dancing Script',cursive;text-align:center;padding:14px 6px 6px;min-height:80px;display:flex;align-items:center;justify-content:center}
-
-/* certificate */
-.agree-card{background:#fffdfb;border:2.5px solid var(--ink);border-radius:16px;padding:18px 18px 20px;box-shadow:4px 4px 0 var(--maroon)}
-.agree-item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--red-soft);font-size:12.5px;color:var(--ink-soft);line-height:1.4}
-.agree-item:last-child{border-bottom:none}
-.agree-check{width:20px;height:20px;border:1.5px solid var(--ink);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#fff;margin-top:1px;font-size:13px;font-weight:700;color:var(--blue)}
-.agree-check.locked{background:var(--blue-soft);color:var(--orange);border-color:var(--red-soft)}
-.agree-check.final.checked{background:var(--yellow);color:var(--ink)}
-.agree-final-row{cursor:pointer}
-.agree-terms{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--red-soft);font-weight:600}
-
-/* final */
-.fq{font:600 1.5rem 'Dancing Script',cursive;color:var(--blue);margin-bottom:2px;text-align:center}
-.fs{font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:22px;text-align:center}
-.fwrap{position:relative;width:100%;max-width:300px;align-self:center;text-align:center}
-.polf{width:210px;background:#fff;padding:10px 10px 18px;border:2.5px solid var(--ink);border-radius:4px;box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg);margin:0 auto}
-.polf .ph{height:230px;overflow:hidden;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;font-size:60px}
-.polf img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
-.cap{font:600 17px 'Dancing Script',cursive;margin-top:8px}
-.pin{position:absolute;font:600 1rem 'Dancing Script',cursive;background:var(--paper-2);border:2px solid var(--ink);border-radius:10px;padding:5px 12px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
-.p1{top:46px;left:-30px;transform:rotate(-8deg);background:var(--yellow-soft)}
-.p2{top:150px;right:-34px;transform:rotate(7deg);background:var(--blue-soft)}
-.p3{bottom:60px;left:-34px;transform:rotate(6deg);background:var(--red-soft)}
-.price{background:var(--yellow-soft);border:2px solid var(--ink);border-radius:14px;padding:20px;text-align:center;margin-bottom:18px}
-.price .n{font:700 34px 'Playfair Display',serif;color:var(--blue)}
-#qr-canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 18px rgba(125,23,48,.35))}
-@media(max-width:500px){.card{padding:34px 20px}.sticker{width:68px;height:68px;font-size:.58rem;right:-8px}.pin{font-size:.85rem}.p1,.p3{left:-8px}.p2{right:-8px}}
+body{background:var(--bg);color:var(--text);font:500 15px/1.6 Quicksand,sans-serif;min-height:100vh;overflow-x:hidden}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.s{display:none;position:relative;max-width:420px;margin:auto;min-height:100vh;padding:36px 22px;flex-direction:column;align-items:center;text-align:center}
+.s.on{display:flex}
+h1,h2{font-family:Caveat,cursive;color:var(--gold);line-height:1.05;text-shadow:0 0 24px rgba(255,190,90,.45)}
+h1{font-size:64px}h2{font-size:40px}
+p.sub{color:var(--dim);font-size:13px;margin:6px 0 20px}
+input:not([type=file]),textarea{width:100%;background:var(--card);border:1px solid #533579;border-radius:14px;padding:13px 15px;color:var(--text);font:500 15px Quicksand,sans-serif;margin-bottom:12px}
+textarea{height:170px;resize:vertical;font:500 20px/1.4 Caveat,cursive}
+button{font:700 14px Quicksand,sans-serif;border:0;border-radius:99px;padding:13px 28px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#f0639f,var(--pink));box-shadow:0 6px 22px rgba(228,72,140,.4);margin-top:12px}
+button.g{background:none;border:1px solid #6b4a94;box-shadow:none;color:var(--gold)}
+button:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;margin-bottom:14px}
+.slot{aspect-ratio:3/4;border:2px dashed #6b4a94;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--dim);cursor:pointer;background:center/cover;position:relative}
+.slot.full{border-style:solid;border-color:var(--paper);color:transparent}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.err{color:#ff9d9d;font-size:13px;min-height:20px;margin-top:8px}
+#road{width:100%;max-width:340px;height:74vh}
+#car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;width:100%;padding:0 10%;scrollbar-width:none}
+#car figure{flex:0 0 100%;scroll-snap-align:center;background:var(--paper);padding:9px 9px 34px;border-radius:6px}
+#car img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.dots{display:flex;gap:7px;margin:14px}.dots i{width:7px;height:7px;border-radius:50%;background:#5c3f80}.dots i.on{background:var(--gold)}
+#env{position:relative;width:100%;height:210px;background:#35195a;border-radius:8px;perspective:700px}
+#flap{position:absolute;inset:0 0 45%;background:#472574;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:1}
+#env.open #flap{transform:rotateX(180deg)}
+#seal{position:absolute;left:50%;top:55%;translate:-50% -50%;z-index:2;width:66px;height:66px;margin:0;padding:0;font-size:28px}
+#env.open #seal{display:none}
+#paper{display:none;background:var(--paper);color:#3b2440;text-align:left;font:500 22px/1.45 Caveat,cursive;border-radius:8px;padding:24px;margin-top:16px;width:100%;white-space:pre-wrap;overflow-wrap:anywhere;animation:up .7s}
+@keyframes up{from{opacity:0;transform:translateY(-70px)}}
+#s-final{justify-content:flex-end}
+#qr{width:230px;border-radius:14px;margin:8px 0 14px}
+#mute{position:fixed;top:10px;right:10px;z-index:5;display:none;padding:8px 12px;margin:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-<button id="mute" onclick="toggleMute()" aria-label="Toggle music">🔊</button>
+<canvas id="fx"></canvas>
+<button id="mute" class="g" aria-label="Toggle music">🔊</button>
 
-<div class="page">
-  <div class="header" id="head">
-    <div class="eyebrow">International Men's Day · 19 November</div>
-    <h1>A Little Salute<br>For <em>Him.</em></h1>
-    <p>Men rarely get thanked out loud. Make a note, add a photo, and send a surprise that opens right in their browser. No app, no login.</p>
+<section class="s on" id="s-form">
+  <h1>Welcome 2027,<br>together</h1>
+  <p class="sub">Make a little New Year website for someone you love. Preview it free.</p>
+  <input id="rName" maxlength="30" placeholder="Their name" aria-label="Their name">
+  <input id="sName" maxlength="40" placeholder="Your name" aria-label="Your name">
+  <p class="sub">Add 3 photos for your memories</p>
+  <div class="slots" id="slots"></div>
+  <textarea id="msg" maxlength="600" aria-label="Your letter" placeholder="Write your letter"></textarea>
+  <button class="g" id="draft">Write a draft for me</button>
+  <div class="err" id="err"></div>
+  <button id="previewBtn">Preview the surprise</button>
+</section>
+
+<section class="s" id="s-road">
+  <h2>A little journey together...</h2>
+  <svg id="road" viewBox="0 0 300 520">
+    <path id="way" d="M230 520C250 420 60 420 70 320S220 230 150 90" fill="none" stroke="#f5cf9a" stroke-width="44"/>
+    <path d="M230 520C250 420 60 420 70 320S220 230 150 90" fill="none" stroke="#5b2a8c" stroke-width="38"/>
+    <path d="M230 520C250 420 60 420 70 320S220 230 150 90" fill="none" stroke="#fff" stroke-dasharray="8 12" opacity=".6"/>
+    <path d="M118 92V45a32 32 0 0 1 64 0V92" fill="rgba(255,211,122,.25)" stroke="#ffd37a" stroke-width="4"/>
+    <text x="150" y="60" fill="#ffd37a" font-size="22" text-anchor="middle" font-family="Caveat">2027</text>
+    <g id="me"><circle r="14" fill="#e4488c"/><text y="4" text-anchor="middle" font-size="11" fill="#fff">Me</text></g>
+    <g id="you"><circle r="14" fill="#ffd37a"/><text y="4" text-anchor="middle" font-size="11" fill="#2a1442">You</text></g>
+  </svg>
+</section>
+
+<section class="s" id="s-wish" style="justify-content:center">
+  <p class="sub">✨ Welcome 2027</p>
+  <h1>Happy<br>New Year!</h1>
+  <h2 id="wName"></h2>
+  <button data-go="mem">See our memories</button>
+</section>
+
+<section class="s" id="s-mem">
+  <h2>Cute Memories</h2>
+  <p class="sub">A few moments I never want to forget ♡</p>
+  <div id="car"></div>
+  <div class="dots" id="dots"></div>
+  <p class="sub">Swipe ⟷</p>
+  <button data-go="letter">A letter for you</button>
+</section>
+
+<section class="s" id="s-letter">
+  <h2>A Letter for You</h2>
+  <p class="sub">Tap the heart seal to open your letter</p>
+  <div id="env"><div id="flap"></div><button id="seal" aria-label="Open letter">❤️</button></div>
+  <div id="paper"></div>
+  <button data-go="final" id="last" hidden>One last thing</button>
+</section>
+
+<section class="s" id="s-final">
+  <h2 id="fTitle"></h2>
+  <p class="sub" id="fFrom"></p>
+  <button class="g" data-go="road">Watch again</button>
+  <div id="own">
+    <button id="toPay">Get the link</button><br>
+    <button class="g" data-go="form">Edit</button>
   </div>
+</section>
 
-  <div class="card">
-    <div class="tape"></div><div class="sticker">HERO<br>OF THE<br>DAY</div>
+<section class="s" id="s-pay" style="justify-content:center">
+  <h2>Almost there</h2>
+  <p class="sub">Unlock the link and send it to them.</p>
+  <h1 id="price"></h1>
+  <input id="coupon" placeholder="Coupon code" aria-label="Coupon code">
+  <button class="g" id="apply">Apply coupon</button>
+  <button id="payBtn"></button>
+  <div class="err" id="perr"></div>
+  <button class="g" data-go="final">Back</button>
+</section>
 
-    <!-- INTAKE -->
-    <section id="s-intake" class="step active">
-      <div class="gap">
-        <div class="label">Who is he to you</div>
-        <div class="chips" id="chips"></div>
-      </div>
-      <div class="gap">
-        <div class="field"><label>His name</label><input class="inp" id="rName" maxlength="30" placeholder="What you call him"></div>
-        <div class="field"><label>Your name</label><input class="inp" id="sName" maxlength="40" placeholder="So he knows it's from you"></div>
-      </div>
-      <div class="gap">
-        <div class="label">Your note</div>
-        <textarea id="msg" maxlength="600" placeholder="Say it the way you'd say it to him." oninput="cc.textContent=this.value.length"></textarea>
-        <div class="cc"><span id="cc">0</span>/600</div>
-        <div class="ai">
-          <div><span class="pill">✦ AI Write</span><span class="hint">Pick a vibe, we'll draft it</span></div>
-          <div class="tones" id="tones">
-            <button class="tone active" data-t="wholesome">🤍 Wholesome</button>
-            <button class="tone" data-t="funny">😂 Funny</button>
-            <button class="tone" data-t="hype">🔥 Hype</button>
-          </div>
-          <button class="aibtn" id="aiBtn" onclick="writeIt()">✦ Write it for me</button>
-        </div>
-      </div>
-      <div class="gap">
-        <div class="label">A photo of him (optional)</div>
-        <div class="drop" id="drop"><input type="file" id="file" accept="image/*"><div style="font-size:1.6rem">📸</div><b>Tap to add a photo</b><br>Shows in the final reveal</div>
-        <img class="pv" id="pv" alt="">
-        <button class="ghost sm" id="rm" style="display:none;margin:10px auto 0" onclick="rmPhoto()">✕ Remove photo</button>
-      </div>
-      <div class="err" id="err">Add his name, your name and a note first.</div>
-      <button class="btn-go btn" onclick="preview()">🎁 Preview the surprise</button>
-      <div class="note">Free preview · Pay only to share</div>
-    </section>
-
-    <!-- LOCK SCREEN -->
-    <section id="s-notif" class="step">
-      <button class="ghost sm" id="eN" style="align-self:flex-start;margin-bottom:14px" onclick="restart()">← Back to form</button>
-      <div class="phone">
-        <div class="clock"><div class="t" id="clk">9:41</div><div class="d">Happy Men's Day</div></div>
-        <div class="notif"><div class="ni" style="background:var(--yellow)">💬</div><div class="nb"><div class="nt"><span>WhatsApp</span><span>2m</span></div><div class="ns">The Boys 🔥 (47 unread)</div><div class="nm">Bro are we meeting or just planning again?</div></div></div>
-        <div class="notif"><div class="ni" style="background:var(--red-soft)">🍗</div><div class="nb"><div class="nt"><span>Swiggy</span><span>9m</span></div><div class="ns">Order arriving in 4 mins</div><div class="nm">Biryani, extra raita. Your usual</div></div></div>
-        <div class="notif"><div class="ni" style="background:var(--blue-soft)">🏏</div><div class="nb"><div class="nt"><span>Sports</span><span>15m</span></div><div class="ns">Match starts 8 PM</div><div class="nm">Snacks ready? Don't be late again</div></div></div>
-        <div class="notif target" onclick="openNotif()"><div class="ni">🎁</div><div class="nb"><div class="nt"><span>Now</span><span>•</span></div><div class="ns" id="nSender">Someone</div><div class="nm">has something for you. Tap to open</div></div></div>
-        <div class="tap">tap the glowing one</div>
-      </div>
-    </section>
-
-    <!-- LETTER -->
-    <section id="s-letter" class="step">
-      <button class="ghost sm" id="eL" style="align-self:flex-start;margin-bottom:12px" onclick="restart()">← Back to form</button>
-      <div class="letter">
-        <div class="lph" id="lph">🏆</div>
-        <div class="lr">
-          <div style="font:700 19px 'Playfair Display',serif;margin-bottom:10px">Dear <span id="lName"></span>,</div>
-          <div class="lbody" id="lBody"></div>
-          <div style="font:600 18px 'Dancing Script',cursive;text-align:right;margin-top:12px">— <span id="lSender"></span></div>
-          <button class="btn sm" style="align-self:flex-end;margin-top:12px" onclick="toBalloons()">Next</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- BALLOONS -->
-    <section id="s-bal" class="step" style="align-items:center">
-      <button class="ghost sm" id="eB" style="margin-bottom:14px" onclick="restart()">← Back to form</button>
-      <div class="bt">Pop every balloon 🎈</div>
-      <div class="bs" id="bcount">Each one has a message for you</div>
-      <div class="bfield" id="bfield"></div>
-    </section>
-
-    <!-- CERTIFICATE (after balloons) -->
-    <section id="s-cert" class="step">
-      <div style="font:700 19px 'Playfair Display',serif;text-align:center;margin-bottom:2px">Certificate of Official Legend-ness</div>
-      <div style="font:600 17px 'Dancing Script',cursive;color:var(--blue);text-align:center;margin-bottom:16px">read carefully, tick honestly</div>
-      <div class="agree-card">
-        <div style="font-size:11px;color:var(--muted);margin-bottom:10px">By continuing, <b id="agreeName" style="color:var(--ink)">he</b> confirms the following is true:</div>
-        <div class="agree-item"><div class="agree-check locked">✓</div><div>Says "bas 5 minutes" and means 30</div></div>
-        <div class="agree-item"><div class="agree-check locked">✓</div><div>Fixes everything quietly and never asks for applause</div></div>
-        <div class="agree-item"><div class="agree-check locked">✓</div><div>Says "I'm fine" when he clearly needs a break</div></div>
-        <div class="agree-item"><div class="agree-check locked">✓</div><div>Shows up for people, every single time</div></div>
-        <div class="agree-item agree-final-row" onclick="toggleAgree()">
-          <div class="agree-check final" id="agreeBox"></div>
-          <div><b>Officially agrees to accept thanks today, no deflecting, no takebacks</b></div>
-        </div>
-        <div class="agree-terms"><span>Term: Forever</span><span>Notice period: None</span></div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:20px">
-        <button id="certBtn" class="btn" style="width:100%" disabled onclick="downloadCertificate()">Download Certificate</button>
-        <div style="display:flex;justify-content:space-between">
-          <button class="ghost sm" onclick="go('s-bal')">← Back</button>
-          <button id="certNext" class="ghost sm" disabled onclick="go('s-final')">Continue →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL -->
-    <section id="s-final" class="step" style="align-items:center">
-      <div class="fq" id="fq"></div>
-      <div class="fs">a small thank you, a lot of respect</div>
-      <div class="fwrap">
-        <div class="pin p1">legend, no debate</div><div class="pin p2">you matter</div><div class="pin p3">thank you, always</div>
-        <div class="polf"><div class="ph" id="fph">🏆</div><div class="cap" id="fcap"></div></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;width:100%;margin-top:30px" id="fAct">
-        <button class="ghost" onclick="go('s-cert')">← Back</button>
-        <button class="btn" onclick="toPay()">Generate Link →</button>
-      </div>
-      <button class="ghost" style="margin-top:10px;width:100%" id="fRest" onclick="restart()">Start Over</button>
-    </section>
-
-    <!-- PAY -->
-    <section id="s-pay" class="step">
-      <div style="font:700 22px 'Playfair Display',serif;text-align:center;margin-bottom:6px">Almost there</div>
-      <p style="text-align:center;color:var(--ink-soft);font-size:12.5px;margin-bottom:24px">Unlock the link to send it to him.</p>
-      <div class="price"><div style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px">Total</div><div class="n" id="price">₹79</div><div id="applied" style="display:none;font-size:11px;color:#2e7d4f;margin-top:4px"></div></div>
-      <div style="display:flex;gap:8px;margin-bottom:6px"><input class="inp" id="coupon" placeholder="Have a coupon code?" style="text-transform:uppercase"><button class="ghost sm" onclick="applyCoupon()">Apply</button></div>
-      <div class="err" id="cerr" style="text-align:left">Invalid coupon code.</div>
-      <button class="btn" id="payBtn" style="margin-top:16px;width:100%" onclick="pay()">Pay & Get Link</button>
-      <button class="ghost" style="margin-top:10px;width:100%" onclick="go('s-final')">← Back</button>
-      <div id="ploading" style="display:none;align-items:center;justify-content:center;gap:10px;margin-top:18px"><div class="spinner"></div><span style="font-size:12.5px;color:var(--ink-soft)">Creating your surprise…</span></div>
-      <div id="pfail" style="display:none;background:var(--yellow-soft);border:2px solid var(--ink);border-radius:12px;padding:14px;margin-top:16px;font-size:12px;text-align:center">Payment went through, but the link hit a snag. Your payment is safe. Tap retry.<br><button class="btn" style="margin-top:10px;width:100%" onclick="finalize()">Retry</button></div>
-    </section>
-
-    <!-- LINK + QR -->
-    <section id="s-link" class="step" style="align-items:center;text-align:center">
-      <div style="font:700 22px 'Playfair Display',serif;margin-bottom:10px">It's ready 🎉</div>
-      <p style="color:var(--ink-soft);font-size:12.5px;margin-bottom:20px">Copy this link, or share the QR, and send it to him.</p>
-      <div style="display:flex;gap:8px;width:100%"><input class="inp" id="out" readonly style="font-size:11px"><button class="btn sm" onclick="copyLink()">Copy</button></div>
-      <div id="copied" style="display:none;color:#2e7d4f;font-size:11px;margin-top:8px">Copied!</div>
-      <div style="margin-top:24px;width:100%;max-width:250px">
-        <canvas id="qr-canvas"></canvas>
-        <button class="btn sm" style="margin-top:14px;width:100%" onclick="downloadQR()">Download QR ↓</button>
-      </div>
-      <button class="ghost" style="margin-top:16px" onclick="goNotif()">Preview it</button>
-    </section>
-  </div>
-</div>
-
-<!-- balloon message overlay -->
-<div id="reveal"><div class="pw">
-  <div class="pol" id="pol"><div class="pp" id="pp"></div><div class="pm" id="pm"></div></div>
-  <button class="btn" id="pnext" onclick="closeCard()">Pop another ↗</button>
-</div></div>
+<section class="s" id="s-link">
+  <h2>★ It’s ready ★</h2>
+  <p class="sub">Copy the link or save the QR.</p>
+  <canvas id="qr"></canvas>
+  <input id="out" readonly aria-label="Your link">
+  <button id="copy">Copy link</button>
+  <button class="g" id="saveQR">Save QR</button>
+  <button class="g" data-go="road">Preview it</button>
+</section>
 
 <script>
-/* ---------- config (table `mens_day`: id uuid default gen_random_uuid(), recipient, sender, message, relation, photo text, price int, coupon text, payment_id text, paid bool) ---------- */
+/* same Supabase project, table and Razorpay key as before */
 const SUPABASE_URL='https://rulpkgkgieztsdvpkuso.supabase.co';
 const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ1bHBrZ2tnaWV6dHNkdnBrdXNvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0ODE3OTYsImV4cCI6MjA5NjA1Nzc5Nn0.VY50njf_lIvFP5RpwlTTiSe2z8vnyuwP-Gi9krKk60U';
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const RAZORPAY_KEY='rzp_live_TSh2h315sL2Y4W';
-const TABLE='mens_day', BASE_PRICE=79;
-const COUPONS={'HERO':0,'HERO1':1,'MEN59':59};
+const TABLE='mens_day',BASE_PRICE=99,COUPONS={HERO:0,HERO1:1,MEN59:59,LOVE:79};
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-/* local files (keep these next to this HTML file) */
-const LETTER_PHOTO='photo.jpeg';
-const SONG_FILE='song.mp3';
-
-const RELS=[{k:'friend',l:'👊 Male friend'},{k:'bf',l:'💙 Boyfriend'},{k:'dad',l:'🧢 Father'},{k:'bro',l:'🤝 Brother'}];
-
-const BAL={
- friend:["Happy Men's Day, {n}. Get over here. You've earned this hug.","YAY! The whole squad is cheering for you today, {n}.","Dance like nobody's watching. Today is your day.","Running from your to-do list? Go. I'll cover for you.","Real ones stick together. Proud to be in your gang."],
- bf:["Happy Men's Day, {n}. Come here. You get the biggest hug today.","YAY! Someone is celebrating you loudly today, {n}.","Dance with me later? You pick the song.","Run from your to-do list today. I'll cover for you.","My favourite team will always be you and me."],
- dad:["Happy Men's Day, {n}. This hug is long overdue.","YAY! The whole family is cheering for you today.","Play your favourite song and dance a little. You've earned it.","Run from the to-do list today. We'll handle the rest.","We're always in your corner. Thank you for everything."],
- bro:["Happy Men's Day, {n}. Get over here. Yes, a hug. Deal with it.","YAY! Loudest cheering section is right here, {n}.","Dance? You? Please do. I need it on video.","Running from responsibilities? Go. I'll say you're busy.","We fight, we laugh, we forget why. Always in your corner."]
-};
-const EMO=['🤗','🎉','💃','🚲','🐾'];
-const EMOBG=['#fff2f5','#f3d98a','#f3d3da','#fdeef0','#f6c9d6'];
-const GIFS=[
- 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdG9maW5wYW5hcTRsNnV6dDJpbmpmcWpxY3RhcjJqcmZvYjdyb3gzdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/TIG6XFVuOriidsTsdu/giphy.gif',
- 'https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3d3o5b3h3bG1jdG5pendmbmx5dGR6ZjJzcDZuMXZjMnFicTAwbmJzciZlcD12MV9naWZzX3NlYXJjaCZjdD1n/PklKBQ4bj7XXRHByqs/giphy.gif',
- 'https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cDA5b3MxdThiZWZxMXY3dm50eHF1bWtvd2Yzdmw2d3JiYTkzbTU3dyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/cbD4NSXZutjebF8cd8/giphy.gif',
- 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXRhZHRpYmg4Z3h6YWkyeGpidHVibndkaGlzNmFsbW91ems2MWZ2biZlcD12MV9naWZzX3NlYXJjaCZjdD1n/GOeFqBsdplHseqWctY/giphy.gif',
- 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm5hZmxycm5qOTBiN2ppMmlxMTdzN2NlcG92dnlvbjJ1dXI0dzdxbCZlcD12MV9naWZzX3JlbGF0ZWQmY3Q9Zw/dLaD9DFaWRE0vFfWry/giphy.gif'
-];
-
-const DRAFT={
- friend:{wholesome:"Happy Men's Day, {n}. Not many people show up the way you do, without being asked and without wanting credit. Thanks for being the friend I can count on. Today, this one's for you.",funny:"Happy Men's Day, {n}. You're late to everything, you hog the aux, and you still win best friend. Don't let it go to your head. Okay, a little. Enjoy your day, legend.",hype:"{n}, it's your day! You work hard, you stay loyal, you make everyone around you better. Take the W, take the cake, and take the whole day off. You deserve it."},
- bf:{wholesome:"Happy Men's Day, {n}. You carry so much and rarely say it out loud. I see it, and I'm proud of you. Thank you for loving me the way you do. Today, let me take care of you.",funny:"Happy Men's Day, {n}. You're my favourite person, my snack thief and my free tech support. I love you anyway. Today you're the main character. Go enjoy it.",hype:"{n}, you're the whole package: smart, kind, and annoyingly good looking. Today the world celebrates men like you, and I get to celebrate you first. Happy Men's Day."},
- dad:{wholesome:"Happy Men's Day, {n}. You never made a big deal of what you did for us, but I noticed every bit of it. Thank you for the strength, the advice and the quiet love. I'm proud to be yours.",funny:"Happy Men's Day, {n}. You fix everything, you know everything, and you still can't work the TV remote. We love you anyway. Today, you rest. That's an order.",hype:"{n}, you're my first hero and still the best one. Thank you for everything you gave up so I could have more. Today is yours. You've earned every bit of it."},
- bro:{wholesome:"Happy Men's Day, {n}. We don't say this much, so here it is: I'm lucky to have you as my brother. You've always had my back, and I'll always have yours.",funny:"Happy Men's Day, {n}. You stole my clothes, my charger and my food. I'd still pick you again. Today you get a pass. Tomorrow, return my hoodie.",hype:"{n}, you're built different and I'm proud of the man you're becoming. Keep going, keep winning. Your brother is cheering the loudest. Happy Men's Day."}
-};
-const QUOTES=["Here's to the men who rarely get thanked","Strong, kind and appreciated today","Today, the spotlight is all yours","A small salute, a lot of respect"];
-
-/* ---------- state ---------- */
-let rel='friend', tone='wholesome', photo=null, S={}, price=BASE_PRICE, coupon=null, order=null, shared=false, agreeChecked=false;
 const $=id=>document.getElementById(id);
-const fill=(t,n)=>t.replace(/\{n\}/g,n);
+const photos=[null,null,null];
+let S={},price=BASE_PRICE,coupon=null,order=null,busy=false,scene='form',run=0;
 
-/* ---------- background song ---------- */
-const song=new Audio(SONG_FILE);
-song.loop=true;song.preload='auto';song.volume=.7;
-let songWanted=false;
-function unlockSong(){if(songWanted)song.play().then(removeUnlock).catch(()=>{})}
-const UNLOCK_EVENTS=['pointerdown','touchstart','keydown','click'];
-function removeUnlock(){UNLOCK_EVENTS.forEach(e=>document.removeEventListener(e,unlockSong))}
-function startSong(){
-  songWanted=true;$('mute').style.display='flex';
-  const p=song.play();
-  if(p&&p.catch)p.catch(()=>{removeUnlock();UNLOCK_EVENTS.forEach(e=>document.addEventListener(e,unlockSong))});
+const song=new Audio('song.mp3');song.loop=true;
+$('mute').onclick=()=>{song.muted=!song.muted;$('mute').textContent=song.muted?'🔇':'🔊'};
+document.addEventListener('click',()=>{if(!['form','pay','link'].includes(scene))song.play().then(()=>$('mute').style.display='block').catch(()=>{})});
+
+function go(n){
+  scene=n;run++;
+  document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));
+  scrollTo(0,0);parts=[];
+  if(['form','pay','link'].includes(n))song.pause();
+  if(n==='road')walk(run);
+  if(n==='letter'){$('env').classList.remove('open');$('paper').style.display='none';$('last').hidden=true}
+  if(n==='final')heart();
 }
-function stopSong(){songWanted=false;removeUnlock();song.pause();song.currentTime=0;$('mute').style.display='none'}
-function toggleMute(){song.muted=!song.muted;$('mute').textContent=song.muted?'🔇':'🔊'}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 
-/* chips + tones */
-RELS.forEach((r,i)=>{const b=document.createElement('button');b.className='chip'+(i?'':' sel');b.textContent=r.l;b.onclick=()=>{document.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));b.classList.add('sel');rel=r.k};$('chips').appendChild(b)});
-$('tones').onclick=e=>{const t=e.target.closest('.tone');if(!t)return;document.querySelectorAll('.tone').forEach(x=>x.classList.remove('active'));t.classList.add('active');tone=t.dataset.t};
+/* photo slots, resized before upload */
+photos.forEach((_,i)=>{
+  const d=document.createElement('label');d.className='slot';d.textContent='+';
+  const f=document.createElement('input');f.type='file';f.accept='image/*';f.setAttribute('aria-label','Photo '+(i+1));
+  f.onchange=()=>{
+    if(!f.files[0])return;
+    const im=new Image(),u=URL.createObjectURL(f.files[0]);
+    im.onload=()=>{
+      const k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      photos[i]=c.toDataURL('image/jpeg',.8);d.style.backgroundImage=`url(${photos[i]})`;d.classList.add('full');URL.revokeObjectURL(u);
+    };
+    im.onerror=()=>$('err').textContent='That photo could not be read. Try a JPG or PNG.';
+    im.src=u;
+  };
+  d.appendChild(f);$('slots').appendChild(d);
+});
 
-function writeIt(){
-  const b=$('aiBtn');b.disabled=true;b.textContent='Finding the words…';
-  setTimeout(()=>{const n=$('rName').value.trim()||'you';const ta=$('msg');ta.value=fill(DRAFT[rel][tone],n);$('cc').textContent=ta.value.length;b.disabled=false;b.textContent='✦ Write it for me'},800);
-}
-
-/* photo */
-$('file').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();r.onload=ev=>{const im=new Image();im.onload=()=>{
-    const m=900;let w=im.width,h=im.height;
-    if(w>h&&w>m){h=Math.round(h*m/w);w=m}else if(h>=w&&h>m){w=Math.round(w*m/h);h=m}
-    const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
-    photo=c.toDataURL('image/jpeg',.78);$('pv').src=photo;$('pv').style.display='block';$('drop').style.display='none';$('rm').style.display='block';
-  };im.src=ev.target.result};r.readAsDataURL(f);
+$('draft').onclick=()=>{
+  const n=$('rName').value.trim()||'you';
+  $('msg').value=`Dear ${n},\n\nAs 2026 ends, I wanted to stop for a moment and say how happy I am to have you in my life.\n\nThank you for the laughs, the patience and all the small moments that made this year lighter.\n\nI hope 2027 brings you good health, big wins and many happy days. Happy New Year!`;
 };
-function rmPhoto(){photo=null;$('file').value='';$('pv').style.display='none';$('drop').style.display='block';$('rm').style.display='none'}
-const toBlob=d=>{const[m,b]=d.split(',');const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})};
-
-/* nav */
-function go(id){document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));const e=$(id);e.classList.remove('active');void e.offsetWidth;e.classList.add('active')}
-function restart(){stopSong();resetAgree();$('head').style.display='block';go('s-intake')}
 
 function setup(){
-  $('nSender').textContent=S.sender;
-  $('lName').textContent=S.recipient;$('lSender').textContent=S.sender;
-  $('agreeName').textContent=S.recipient||'he';
-  const lp=$('lph');lp.textContent='';
-  const li=new Image();li.alt='';
-  li.onerror=()=>{lp.textContent='🏆'};
-  li.src=LETTER_PHOTO;
-  lp.appendChild(li);
-  $('fph').innerHTML=S.photo?`<img src="${S.photo}" alt="">`:'🏆';
-  $('fcap').textContent=`${S.sender} & ${S.recipient}`;
-  $('fq').textContent=QUOTES[Math.floor(Math.random()*QUOTES.length)];
-}
-function preview(){
-  const r=$('rName').value.trim(),s=$('sName').value.trim(),m=$('msg').value.trim();
-  if(!r||!s||!m){$('err').style.display='block';return}
-  $('err').style.display='none';
-  S={recipient:r,sender:s,message:m,rel:rel,photo:photo};
-  setup();goNotif();
-}
-function goNotif(){
-  $('head').style.display='none';
-  const c=$('s-notif');c.querySelectorAll('.notif').forEach(n=>{n.style.animation='none';void n.offsetWidth;n.style.animation=''});
-  go('s-notif');
-  startSong();
-}
-setInterval(()=>{const d=new Date();let h=d.getHours()%12||12;$('clk').textContent=h+':'+String(d.getMinutes()).padStart(2,'0')},15000);
-(()=>{const d=new Date();$('clk').textContent=(d.getHours()%12||12)+':'+String(d.getMinutes()).padStart(2,'0')})();
-
-/* letter typewriter */
-let typing=false;
-function openNotif(){go('s-letter');typeLetter(S.message);startSong()}
-function typeLetter(t){
-  typing=true;const b=$('lBody');b.innerHTML='<span class="cur"></span>';const cur=b.firstChild;let i=0;
-  (function tick(){
-    if(!typing)return;
-    if(i<t.length){const c=t[i++];cur.insertAdjacentText('beforebegin',c);b.scrollTop=b.scrollHeight;
-      setTimeout(tick,(c==='.'||c==='!')?260:c===','?110:24+Math.random()*18)}
-    else{typing=false;setTimeout(()=>cur.remove(),400)}
-  })();
-}
-
-/* balloons */
-const PAL=[{b:'#b83b5e',s:'#f0a3b9',d:'#7d1730'},{b:'#e28aa3',s:'#f9d0dc',d:'#b3566f'},{b:'#c9a227',s:'#f3d98a',d:'#8f7414'},{b:'#7d1730',s:'#c2506f',d:'#4d0d1d'},{b:'#f3b4c8',s:'#fde3ea',d:'#c97f97'}];
-const TILT=[-3,2.5,-4,3,-2],SPK=['#fff2f5','#f3d98a','#e28aa3','#b83b5e','#7d1730','#3a0f1a'];
-let msgs=[],left=0,all=false;
-function bsvg(p,i){return `<defs><radialGradient id="g${i}" cx="38%" cy="30%" r="66%"><stop offset="0%" stop-color="${p.s}"/><stop offset="55%" stop-color="${p.b}"/><stop offset="100%" stop-color="${p.d}"/></radialGradient></defs><ellipse cx="50" cy="52" rx="38" ry="44" fill="url(#g${i})" stroke="#3a0f1a" stroke-width="2"/><ellipse cx="35" cy="34" rx="11" ry="8" fill="rgba(255,255,255,.4)" transform="rotate(-25 35 34)"/><polygon points="50,93 44,100 56,100" fill="${p.d}" stroke="#3a0f1a" stroke-width="1.5"/>`}
-function toBalloons(){typing=false;GIFS.forEach(u=>{new Image().src=u});msgs=BAL[S.rel].map(m=>fill(m,S.recipient));go('s-bal');build()}
-function count(){$('bcount').textContent=left<=0?'All popped! 🎉':left===msgs.length?'Each one has a message for you':left+' left to pop'}
-function build(){
-  all=false;const f=$('bfield');f.innerHTML='';left=msgs.length;count();
-  const pos=[{x:8,y:10},{x:58,y:5},{x:30,y:115},{x:68,y:120},{x:44,y:225}];
-  msgs.forEach((m,i)=>{
-    const e=document.createElement('div');e.className='bal';
-    e.style.cssText=`left:${pos[i].x}%;top:${pos[i].y}px;animation-delay:${Math.random()*3}s;animation-duration:${4+Math.random()*2}s`;
-    e.innerHTML=`<svg viewBox="0 0 100 130" width="76">${bsvg(PAL[i],i)}</svg><div class="bstr"></div>`;
-    e.onclick=()=>pop(i,e);f.appendChild(e);
+  $('wName').textContent=S.recipient;
+  $('fTitle').textContent='Happy New Year, '+S.recipient;
+  $('fFrom').textContent='With love, '+S.sender;
+  $('paper').textContent=S.message+'\n\n— '+S.sender;
+  $('car').textContent='';$('dots').textContent='';
+  S.photos.forEach((p,i)=>{
+    const f=document.createElement('figure'),im=new Image();im.src=p;im.alt='Memory '+(i+1);f.appendChild(im);$('car').appendChild(f);
+    const d=document.createElement('i');if(!i)d.className='on';$('dots').appendChild(d);
   });
-  f.style.minHeight='440px';
 }
-function pop(i,el){
-  if(el.classList.contains('popped'))return;
-  el.classList.add('popped');left--;count();
-  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/3;
-  for(let k=0;k<20;k++){const s=document.createElement('div'),a=Math.random()*6.28,d=50+Math.random()*90,z=4+Math.random()*5;s.className='spk';
-    s.style.cssText=`left:${x}px;top:${y}px;width:${z}px;height:${z}px;background:${SPK[k%6]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px;animation-duration:${.45+Math.random()*.4}s`;
-    document.body.appendChild(s);setTimeout(()=>s.remove(),900)}
-  try{const c=new (window.AudioContext||window.webkitAudioContext)(),b=c.createBuffer(1,c.sampleRate*.2,c.sampleRate),d=b.getChannelData(0);
-    for(let n=0;n<d.length;n++){const t=n/c.sampleRate;d[n]=Math.sin(6.28*90*t)*Math.exp(-t*18)+Math.sin(6.28*45*t)*Math.exp(-t*12)*.6+(Math.random()*2-1)*Math.exp(-t*25)*.12}
-    const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start()}catch(e){}
-  if(left<=0){all=true;$('pnext').textContent='Continue 🎉'}else $('pnext').textContent='Pop another ↗';
-  $('pol').style.setProperty('--tilt',TILT[i]+'deg');
-  const pp=$('pp');pp.style.background=EMOBG[i];pp.textContent='';
-  const g=new Image();g.alt='';g.onerror=()=>{pp.textContent=EMO[i]};g.src=GIFS[i];pp.appendChild(g);
-  $('pm').textContent=msgs[i];
-  $('reveal').classList.add('show');
-}
-/* after the last balloon → certificate */
-function closeCard(){$('reveal').classList.remove('show');if(all)setTimeout(()=>go('s-cert'),350)}
+$('car').onscroll=()=>{
+  const c=$('car'),i=Math.round(c.scrollLeft/(c.scrollWidth-c.clientWidth||1)*(S.photos.length-1));
+  [...$('dots').children].forEach((d,k)=>d.className=k===i?'on':'');
+};
+$('previewBtn').onclick=()=>{
+  const recipient=$('rName').value.trim(),sender=$('sName').value.trim(),message=$('msg').value.trim();
+  if(!recipient||!sender||!message||photos.includes(null)){$('err').textContent='Add both names, all 3 photos and your letter.';return}
+  $('err').textContent='';S={recipient,sender,message,photos:[...photos]};setup();go('road');
+};
+$('seal').onclick=()=>{
+  const r=run;$('env').classList.add('open');
+  setTimeout(()=>{if(r===run){$('paper').style.display='block';$('last').hidden=false}},700);
+};
 
-/* ---------- certificate ---------- */
-function toggleAgree(){
-  agreeChecked=!agreeChecked;
-  $('agreeBox').classList.toggle('checked',agreeChecked);
-  $('agreeBox').textContent=agreeChecked?'✓':'';
-  $('certBtn').disabled=!agreeChecked;$('certNext').disabled=!agreeChecked;
-}
-function resetAgree(){
-  agreeChecked=false;$('agreeBox').classList.remove('checked');$('agreeBox').textContent='';
-  $('certBtn').disabled=true;$('certNext').disabled=true;
-}
-function wrapText(ctx,text,cx,y,maxW,lh){
-  const words=text.split(' ');let line='';const lines=[];
-  for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}
-  if(line)lines.push(line);
-  lines.forEach((l,i)=>ctx.fillText(l,cx,y+i*lh));
-  return lines.length;
-}
-async function downloadCertificate(){
-  const btn=$('certBtn'),orig=btn.textContent;
-  btn.disabled=true;btn.textContent='Preparing…';
-  try{
-    await Promise.all([
-      document.fonts.load('700 52px "Dancing Script"'),document.fonts.load('600 30px "Dancing Script"'),
-      document.fonts.load('italic 700 34px "Playfair Display"'),document.fonts.load('700 16px "Playfair Display"'),
-      document.fonts.load('600 16px "Inter"'),document.fonts.load('500 14px "Inter"'),document.fonts.load('700 13px "Inter"')
-    ]);
-    await document.fonts.ready;
-    const GOLD='#c9a227',MAROON='#8a1f3b',INK='#3a0f1a',ROSE='#b83b5e';
-    const w=1000,h=1360;
-    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
-    const ctx=cv.getContext('2d');
-    const sender=S.sender||'Someone',recipient=S.recipient||'Him';
-    ctx.fillStyle='#fff8ee';ctx.fillRect(0,0,w,h);
-    ctx.lineWidth=10;ctx.strokeStyle=MAROON;ctx.strokeRect(30,30,w-60,h-60);
-    ctx.lineWidth=2;ctx.strokeStyle=GOLD;ctx.strokeRect(48,48,w-96,h-96);
-    function flourish(x,y,sx,sy){
-      ctx.save();ctx.translate(x,y);ctx.scale(sx,sy);ctx.strokeStyle='#a9a9a9';ctx.lineWidth=2;
-      ctx.beginPath();ctx.moveTo(0,40);ctx.quadraticCurveTo(10,0,55,0);ctx.moveTo(10,50);ctx.quadraticCurveTo(20,15,58,12);ctx.stroke();
-      ctx.beginPath();ctx.arc(20,20,4,0,Math.PI*2);ctx.stroke();ctx.restore();
-    }
-    flourish(64,64,1,1);flourish(w-64,64,-1,1);flourish(64,h-64,1,-1);flourish(w-64,h-64,-1,-1);
-    ctx.textAlign='center';
-    function heartO(cx,cy,s,color){
-      ctx.save();ctx.translate(cx,cy);ctx.beginPath();
-      ctx.moveTo(0,s*.3);ctx.bezierCurveTo(-s*.5,-s*.4,-s,s*.2,0,s);ctx.bezierCurveTo(s,s*.2,s*.5,-s*.4,0,s*.3);
-      ctx.closePath();ctx.lineWidth=3;ctx.strokeStyle=color;ctx.stroke();ctx.restore();
-    }
-    heartO(w/2-18,116,34,ROSE);heartO(w/2+18,116,34,GOLD);
-    ctx.font='600 13px "Inter"';ctx.fillStyle='#b8718a';ctx.fillText("INTERNATIONAL MEN'S DAY",w/2,178);
-    ctx.font='italic 700 34px "Playfair Display"';ctx.fillStyle=INK;
-    wrapText(ctx,'Certificate of Official Legend-ness',w/2,222,w-260,42);
-    ctx.font='500 14px "Inter"';ctx.fillStyle=ROSE;
-    ctx.fillText('Awarded With Full Honors, No Objections Raised',w/2,288);
-    ctx.strokeStyle=MAROON;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(w/2-110,306);ctx.lineTo(w/2+110,306);ctx.stroke();
-    ctx.font='500 15px "Inter"';ctx.fillStyle='#4a2530';
-    ctx.fillText('This is to certify that, before this document and the group chat,',w/2,344);
-    ctx.font='700 52px "Dancing Script"';ctx.fillStyle=ROSE;ctx.fillText(recipient,w/2,408);
-    ctx.font='500 16px "Inter"';ctx.fillStyle='#4a2530';
-    wrapText(ctx,'has been unanimously appointed Chief Legend, Head of Quiet Heroics, and Most Reliable Person in the Room — a title with no vacancy and no competition.',w/2,448,w-260,25);
-    const arts=[
-      ['Article I — Duties','Mandatory chai breaks, full rights over the match-day remote, and zero guilt about saying "bas 5 minutes".'],
-      ['Article II — Perks','The last piece of everything, final say on the playlist, and one free pass for being late.'],
-      ['Article III — Term','Effective immediately, no renewal needed — this one just keeps going on its own.']
-    ];
-    let ay=555;ctx.textAlign='left';
-    arts.forEach(([t,b])=>{
-      ctx.font='700 16px "Playfair Display"';ctx.fillStyle=MAROON;ctx.fillText(t,110,ay);
-      ctx.font='500 14px "Inter"';ctx.fillStyle='#4a2530';
-      const n=wrapText(ctx,b,110,ay+24,w-220,21);ay+=46+Math.max(0,n-1)*21;
-    });
-    ctx.textAlign='center';
-    ctx.beginPath();ctx.arc(w/2,h-268,68,0,Math.PI*2);ctx.fillStyle='#f3d98a';ctx.fill();
-    ctx.lineWidth=4;ctx.strokeStyle=GOLD;ctx.stroke();
-    ctx.font='700 12px "Inter"';ctx.fillStyle=INK;
-    ctx.fillText('100% APPROVED',w/2,h-274);ctx.fillText('NO RETURNS',w/2,h-256);
-    ctx.save();ctx.translate(150,h-188);ctx.rotate(-.16);
-    ctx.strokeStyle=ROSE;ctx.lineWidth=2;ctx.setLineDash([4,3]);ctx.strokeRect(-72,-32,144,64);ctx.setLineDash([]);
-    ctx.font='700 13px "Inter"';ctx.fillStyle=ROSE;ctx.fillText('STAMP OF',0,-8);ctx.fillText('APPROVAL',0,10);
-    ctx.font='500 10px "Inter"';ctx.fillStyle='#b8718a';ctx.fillText('certified legend',0,27);
-    ctx.restore();
-    ctx.textAlign='left';ctx.strokeStyle='#4a2530';ctx.lineWidth=1.2;
-    ctx.beginPath();ctx.moveTo(w-330,h-172);ctx.lineTo(w-110,h-172);ctx.stroke();
-    ctx.font='600 30px "Dancing Script"';ctx.fillStyle=MAROON;ctx.fillText(sender,w-320,h-186);
-    ctx.font='500 12px "Inter"';ctx.fillStyle='#b8718a';ctx.fillText('by order of',w-330,h-152);
-    const ds=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-    ctx.font='500 13px "Inter"';ctx.fillText('Executed on '+ds,110,h-96);
-    ctx.textAlign='center';ctx.font='400 10px "Inter"';ctx.fillStyle='#cda5ae';
-    ctx.fillText('Terms and conditions apply. None of them are enforceable in any court. All of them are true.',w/2,h-60);
-    const {jsPDF}=window.jspdf;
-    const pdf=new jsPDF({orientation:'portrait',unit:'px',format:[w,h]});
-    pdf.addImage(cv.toDataURL('image/png'),'PNG',0,0,w,h);
-    pdf.save(`certificate-${(S.recipient||'legend').replace(/\s+/g,'-').toLowerCase()}.pdf`);
-  }catch(err){console.error(err);alert("Couldn't generate the certificate. Try again.")}
-  finally{btn.disabled=!agreeChecked;btn.textContent=orig}
+function walk(id){
+  const way=$('way'),len=way.getTotalLength();let t0;
+  requestAnimationFrame(function step(t){
+    if(id!==run)return;
+    t0=t0||t;const k=Math.min(1,(t-t0)/4500);
+    [['me',0,-9],['you',14,11]].forEach(([g,lag,dx])=>{const p=way.getPointAtLength(Math.max(0,len*k*.95-lag));$(g).setAttribute('transform',`translate(${p.x+dx} ${p.y})`)});
+    if(k<1)requestAnimationFrame(step);else setTimeout(()=>{if(id===run)go('wish')},600);
+  });
 }
 
-/* coupons + payment */
-function label(){$('payBtn').textContent=price===0?'Get Link — Free':`Pay ₹${price} & Get Link`}
-function toPay(){price=BASE_PRICE;coupon=null;$('price').textContent='₹'+price;$('applied').style.display='none';$('coupon').value='';$('cerr').style.display='none';label();go('s-pay')}
-function applyCoupon(){
+/* stars, fireworks, particle heart */
+const cv=$('fx'),x=cv.getContext('2d');let parts=[],W,H;
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+size();onresize=size;
+const stars=Array.from({length:90},()=>[Math.random(),Math.random()]);
+function heart(){
+  const k=Math.min(W,420)/42;
+  for(let i=0;i<700;i++){
+    const a=Math.random()*6.283;
+    parts.push({x:Math.random()*W,y:Math.random()*H,tx:W/2+16*Math.sin(a)**3*k+(Math.random()-.5)*7,
+      ty:H*.32-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*k+(Math.random()-.5)*7,c:i%3?'#ffc4dd':'#fff'});
+  }
+}
+let ac;
+document.addEventListener('click',()=>{
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  ac=ac||new A();ac.resume();
+  if(!['form','pay','link'].includes(scene))$('mute').style.display='block';
+});
+function bang(){
+  if(!ac||song.muted)return;
+  const n=ac.sampleRate*.7,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++){
+    const t=i/ac.sampleRate;
+    d[i]=(Math.random()*2-1)*(Math.exp(-t*14)+(t>.12&&Math.random()<.004?3*Math.exp(-t*4):0))*.35
+      +Math.sin(6.283*70*t)*Math.exp(-t*10)*.4;
+  }
+  const src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start();
+}
+function burst(){
+  bang();
+  const bx=W*(.2+Math.random()*.6),by=H*(.1+Math.random()*.3),c=['#ffd37a','#ff7ab0','#8fd4ff'][Math.random()*3|0];
+  for(let i=0;i<60;i++){const a=i/60*6.283,v=1+Math.random()*2;parts.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:70,c})}
+}
+(function draw(t){
+  x.clearRect(0,0,W,H);
+  x.fillStyle='#fff';stars.forEach(([a,b],i)=>{x.globalAlpha=.25+.25*Math.sin((t||0)/700+i);x.fillRect(a*W,b*H,2,2)});
+  if(scene==='wish'&&Math.random()<.03)burst();
+  parts=parts.filter(p=>p.life!==0);
+  parts.forEach(p=>{
+    if(p.tx!==undefined){p.x+=(p.tx-p.x)*.035;p.y+=(p.ty-p.y)*.035;x.globalAlpha=.9}
+    else{p.x+=p.vx;p.y+=p.vy;p.vy+=.02;x.globalAlpha=--p.life/70}
+    x.fillStyle=p.c;x.fillRect(p.x,p.y,2.5,2.5);
+  });
+  requestAnimationFrame(draw);
+})();
+
+/* coupon and payment */
+function label(){$('price').textContent='₹'+price;$('payBtn').textContent=order?'Retry creating link':price?`Pay ₹${price} and get link`:'Get free link'}
+$('toPay').onclick=()=>{if(!order){price=BASE_PRICE;coupon=null;$('coupon').value='';$('perr').textContent=''}label();go('pay')};
+$('apply').onclick=()=>{
+  if(order)return;
   const c=$('coupon').value.trim().toUpperCase();
-  if(!c||!(c in COUPONS)){$('cerr').style.display='block';return}
-  $('cerr').style.display='none';coupon=c;price=COUPONS[c];$('price').textContent='₹'+price;
-  $('applied').style.display='block';$('applied').textContent=`"${c}" applied`;label();
-}
-function pay(){
-  if(price===0){order={pid:'free_'+crypto.randomUUID()};return finalize()}
-  if(!window.Razorpay){alert("Couldn't load the payment gateway. Check your connection and try again.");return}
-  const rz=new Razorpay({key:RAZORPAY_KEY,amount:price*100,currency:'INR',name:"A Little Salute For Him",description:`Men's Day surprise for ${S.recipient}`,
-    handler:r=>{order={pid:r.razorpay_payment_id};finalize()},theme:{color:'#b83b5e'}});
-  rz.on('payment.failed',r=>alert("Payment didn't go through: "+(r.error&&r.error.description||'please try again.')));
+  if(!Object.hasOwn(COUPONS,c)){$('perr').textContent='That coupon code is not valid.';return}
+  coupon=c;price=COUPONS[c];$('perr').textContent='';label();
+};
+$('payBtn').onclick=()=>{
+  if(order)return finalize();
+  if(!price){order={pid:'free_'+crypto.randomUUID()};return finalize()}
+  if(!window.Razorpay){$('perr').textContent='Payment did not load. Check your connection and reload.';return}
+  const rz=new Razorpay({key:RAZORPAY_KEY,amount:price*100,currency:'INR',name:'New Year Surprise',description:'For '+S.recipient,
+    handler:r=>{order={pid:r.razorpay_payment_id};finalize()},theme:{color:'#e4488c'}});
+  rz.on('payment.failed',r=>$('perr').textContent='Payment failed: '+(r.error?.description||'please try again.'));
   rz.open();
-}
-let busy=false;
+};
 async function finalize(){
-  if(busy||!order)return;busy=true;
-  $('payBtn').disabled=true;$('pfail').style.display='none';$('ploading').style.display='flex';
+  if(busy||!order)return;busy=true;$('payBtn').disabled=true;$('perr').textContent='Creating your surprise…';
   try{
-    let {data:ex}=await sb.from(TABLE).select('id').eq('payment_id',order.pid).limit(1);
-    let id=ex&&ex[0]&&ex[0].id;
+    const {data:ex}=await sb.from(TABLE).select('id').eq('payment_id',order.pid).limit(1);
+    let id=ex?.[0]?.id;
     if(!id){
-      let url=null;
-      if(S.photo){const path=crypto.randomUUID()+'.jpg';
-        const {error:ue}=await sb.storage.from('photos').upload(path,toBlob(S.photo),{contentType:'image/jpeg'});if(ue)throw ue;
-        url=sb.storage.from('photos').getPublicUrl(path).data.publicUrl}
-      const {data,error}=await sb.from(TABLE).insert({recipient:S.recipient,sender:S.sender,message:S.message,relation:S.rel,photo:url,price:price,coupon:coupon,payment_id:order.pid,paid:true}).select('id').single();
+      const urls=[];
+      for(const p of S.photos){
+        const path=crypto.randomUUID()+'.jpg',blob=await (await fetch(p)).blob();
+        const {error}=await sb.storage.from('photos').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;
+        urls.push(sb.storage.from('photos').getPublicUrl(path).data.publicUrl);
+      }
+      /* the 3 links go into the existing text column "photo" */
+      const {data,error}=await sb.from(TABLE).insert({recipient:S.recipient,sender:S.sender,message:S.message,relation:'ny2027',photo:JSON.stringify(urls),price,coupon,payment_id:order.pid,paid:true}).select('id').single();
       if(error)throw error;id=data.id;
     }
     const link=`${location.origin}${location.pathname}?id=${id}`;
-    $('out').value=link;
-    order=null;go('s-link');
-    drawQR(link,S.recipient).catch(e=>console.warn('QR failed',e));
-  }catch(e){console.error(e);$('pfail').style.display='block'}
-  finally{busy=false;$('payBtn').disabled=false;$('ploading').style.display='none'}
-}
-function copyLink(){const i=$('out');i.select();navigator.clipboard.writeText(i.value).then(()=>{$('copied').style.display='block';setTimeout(()=>$('copied').style.display='none',1800)})}
-
-/* ---------- aesthetic QR: arch-shaped card, dotted modules, heart badge ---------- */
-function heartFill(c,x,y,s){
-  c.beginPath();c.moveTo(x,y+s*.9);
-  c.bezierCurveTo(x-s*1.5,y-s*.1,x-s*.8,y-s*1.1,x,y-s*.4);
-  c.bezierCurveTo(x+s*.8,y-s*1.1,x+s*1.5,y-s*.1,x,y+s*.9);
-  c.closePath();c.fill();
-}
-async function drawQR(text,recipient){
-  try{await Promise.all([document.fonts.load('600 60px "Dancing Script"'),document.fonts.load('italic 600 32px "Playfair Display"'),document.fonts.load('600 20px "Inter"')])}catch(e){}
-  const qr=qrcode(0,'H');qr.addData(text);qr.make();
-  const n=qr.getModuleCount();
-  const W=900,H=1240,R=W/2;
-  const cv=$('qr-canvas');cv.width=W;cv.height=H;
-  const c=cv.getContext('2d');c.clearRect(0,0,W,H);
-
-  /* arch silhouette (round top, soft bottom corners) */
-  const arch=()=>{c.beginPath();c.moveTo(0,R);c.arc(R,R,R,Math.PI,0,false);c.lineTo(W,H-70);c.arcTo(W,H,W-70,H,70);c.lineTo(70,H);c.arcTo(0,H,0,H-70,70);c.closePath()};
-  const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#fff8ee');bg.addColorStop(1,'#fbd5df');
-  arch();c.fillStyle=bg;c.fill();
-  c.save();arch();c.clip();
-  c.fillStyle='rgba(184,59,94,.08)';
-  [[110,330,30],[800,300,24],[90,1000,26],[820,1060,36],[450,1190,18],[820,640,16],[80,640,18]].forEach(([x,y,r])=>heartFill(c,x,y,r));
-  c.restore();
-  /* dotted inner outline following the arch */
-  c.save();c.setLineDash([2,12]);c.lineCap='round';c.lineWidth=3;c.strokeStyle='rgba(184,59,94,.4)';
-  c.beginPath();c.moveTo(30,R);c.arc(R,R,R-30,Math.PI,0,false);c.lineTo(W-30,H-80);c.arcTo(W-30,H-30,W-80,H-30,50);c.lineTo(80,H-30);c.arcTo(30,H-30,30,H-80,50);c.closePath();c.stroke();c.restore();
-
-  /* top ornament */
-  c.textAlign='center';c.fillStyle='#b83b5e';
-  heartFill(c,R-26,170,22);c.fillStyle='#c9a227';heartFill(c,R+26,170,22);
-  c.fillStyle='#7d1730';c.font='italic 600 34px "Playfair Display"';c.fillText('A Little Salute For Him',R,255);
-
-  /* QR panel (rounded) */
-  const qrSize=520,pad=40,px=(W-qrSize)/2,py=330;
-  const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
-  rr(px-pad,py-pad,qrSize+pad*2,qrSize+pad*2,56);
-  c.save();c.fillStyle='#fff';c.shadowColor='rgba(184,59,94,.3)';c.shadowBlur=40;c.shadowOffsetY=14;c.fill();c.restore();
-  const m=qrSize/n;
-  const g=c.createLinearGradient(px,py,px+qrSize,py+qrSize);
-  g.addColorStop(0,'#5a0f24');g.addColorStop(.55,'#8a1f3b');g.addColorStop(1,'#b83b5e');
-  const inFinder=(r,k)=>(r<7&&k<7)||(r<7&&k>=n-7)||(r>=n-7&&k<7);
-  const zone=Math.floor(n*.2),z0=Math.floor((n-zone)/2),z1=z0+zone;
-  c.fillStyle=g;
-  for(let r=0;r<n;r++)for(let k=0;k<n;k++){
-    if(!qr.isDark(r,k)||inFinder(r,k)||(r>=z0&&r<z1&&k>=z0&&k<z1))continue;
-    c.beginPath();c.arc(px+k*m+m/2,py+r*m+m/2,m*.44,0,Math.PI*2);c.fill();
-  }
-  [[0,0],[0,n-7],[n-7,0]].forEach(([r,k])=>{
-    const x=px+k*m,y=py+r*m;
-    rr(x,y,7*m,7*m,m*2.4);c.fillStyle=g;c.fill();
-    rr(x+m,y+m,5*m,5*m,m*1.6);c.fillStyle='#fff';c.fill();
-    rr(x+2*m,y+2*m,3*m,3*m,m*1.1);c.fillStyle=g;c.fill();
-  });
-  const cx=px+qrSize/2,cy=py+qrSize/2,br=zone*m*.52;
-  c.beginPath();c.arc(cx,cy,br,0,Math.PI*2);c.fillStyle='#fff';c.fill();
-  c.lineWidth=4;c.strokeStyle='rgba(184,59,94,.3)';c.stroke();
-  c.fillStyle=g;heartFill(c,cx,cy+br*.05,br*.58);
-
-  /* captions */
-  const by=py+qrSize+pad;
-  c.fillStyle='#b83b5e';c.font='600 62px "Dancing Script"';c.fillText('scan to open your surprise',R,by+95);
-  c.fillStyle='#3a0f1a';c.font='italic 600 32px "Playfair Display"';
-  c.fillText(recipient?('made with respect, for '+recipient):'made with respect',R,by+150);
-  c.fillStyle='#c78fa0';c.font='600 20px Inter, sans-serif';c.fillText("INTERNATIONAL MEN'S DAY",R,H-62);
-}
-function downloadQR(){
-  const cv=$('qr-canvas');
-  if(!cv||!cv.width){alert('QR is not ready yet. Try again in a second.');return}
-  cv.toBlob(b=>{
-    if(!b){alert("Couldn't create the image. Try again.");return}
-    const u=URL.createObjectURL(b),a=document.createElement('a');
-    a.href=u;a.download='mens-day-qr.png';document.body.appendChild(a);a.click();
-    setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},10000);
-  },'image/png');
+    order=null;$('perr').textContent='';$('out').value=link;drawQR(link);go('link');
+  }catch(e){console.error(e);$('perr').textContent='Your payment is safe, but the link was not created. Keep this page open and tap retry.';label()}
+  finally{busy=false;$('payBtn').disabled=false}
 }
 
-/* viewer mode: ?id=<row id> */
+function drawQR(text){
+  const q=qrcode(0,'M');q.addData(text);q.make();
+  const n=q.getModuleCount(),m=10,c=$('qr'),g=c.getContext('2d');
+  c.width=c.height=(n+8)*m;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+  g.fillStyle='#4a1560';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+4)*m,(r+4)*m,m,m);
+}
+$('copy').onclick=()=>navigator.clipboard.writeText($('out').value).then(()=>$('copy').textContent='Copied');
+$('saveQR').onclick=()=>{const a=document.createElement('a');a.href=$('qr').toDataURL();a.download='new-year-qr.png';a.click()};
+
+/* opened from a shared link */
 (async()=>{
   const id=new URLSearchParams(location.search).get('id');if(!id)return;
+  document.querySelector('.s.on').classList.remove('on');
   try{
     const {data,error}=await sb.from(TABLE).select('*').eq('id',id).eq('paid',true).single();
-    if(error||!data)throw error;
-    shared=true;S={recipient:data.recipient,sender:data.sender,message:data.message,rel:data.relation||'friend',photo:data.photo};
-    setup();
-    $('fAct').innerHTML='<button class="ghost" onclick="go(\'s-cert\')">← Back</button>';
-    ['fRest','eN','eL','eB'].forEach(i=>$(i).style.display='none');
-    goNotif();
-  }catch(e){console.error(e);alert("This link isn't loading. Check your connection and try again.")}
+    if(error)throw error;
+    let p;try{p=JSON.parse(data.photo)}catch{p=data.photo?[data.photo]:[]}
+    S={recipient:data.recipient,sender:data.sender,message:data.message,photos:p||[]};
+    $('own').remove();setup();
+    go('wish');scene='gate';
+    const b=document.createElement('button');b.textContent='Open your surprise';
+    b.onclick=()=>{b.remove();$('s-wish').querySelectorAll(':scope>*').forEach(e=>e.hidden=false);go('road')};
+    $('s-wish').querySelectorAll(':scope>*').forEach(e=>e.hidden=true);
+    $('s-wish').appendChild(b);
+  }catch(e){console.error(e);alert('This link is not loading. Check your connection and try again.')}
 })();
 </script>
 </body>

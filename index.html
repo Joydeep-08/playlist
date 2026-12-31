@@ -166,13 +166,15 @@ const $=id=>document.getElementById(id);
 const photos=[null,null,null];
 let S={},price=BASE_PRICE,coupon=null,order=null,busy=false,scene='form',run=0;
 
-let muted=false;
-$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊'};
+const song=new Audio('song.mp3');song.loop=true;
+$('mute').onclick=()=>{song.muted=!song.muted;$('mute').textContent=song.muted?'🔇':'🔊'};
+document.addEventListener('click',()=>{if(!['form','pay','link'].includes(scene))song.play().then(()=>$('mute').style.display='block').catch(()=>{})});
 
 function go(n){
   scene=n;run++;
   document.querySelectorAll('.s').forEach(s=>s.classList.toggle('on',s.id==='s-'+n));
   scrollTo(0,0);parts=[];
+  if(['form','pay','link'].includes(n))song.pause();
   if(n==='road')walk(run);
   if(n==='letter'){$('env').classList.remove('open');$('paper').style.display='none';$('last').hidden=true}
   if(n==='wish')nextBurst=0;
@@ -272,7 +274,7 @@ function noise(delay,dur,freq,vol){
   src.buffer=b;f.type='lowpass';f.frequency.value=freq;g.gain.value=vol;
   src.connect(f);f.connect(g);g.connect(out);src.start(t);
 }
-const ready=()=>{if(!ac||muted)return false;if(!out){out=ac.createDynamicsCompressor();out.connect(ac.destination)}return true};
+const ready=()=>{if(!ac||song.muted)return false;if(!out){out=ac.createDynamicsCompressor();out.connect(ac.destination)}return true};
 function bang(){
   if(!ready())return;
   noise(0,.9,2600,1.4);tone('sine',150,40,.5,1);
